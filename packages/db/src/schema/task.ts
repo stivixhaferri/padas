@@ -18,4 +18,4 @@ export const task = pgTable(
       .notNull(),
   },
   (table) => [index("task_user_id_idx").on(table.userId)],
-);
+).enableRLS();

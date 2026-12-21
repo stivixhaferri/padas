@@ -49,6 +49,33 @@ shop-app/
 │   └── db/          # Database schema
 ```
 
+### Shop (`apps/web/src`)
+
+- `app/(store)/[locale]/` - public shop pages; `app/(app)/` - login and dashboard (English only)
+- `proxy.ts` - language routing: English has no URL prefix, the others use `/es`, `/fr`, `/de`; the choice is kept in the `NEXT_LOCALE` cookie
+- `i18n/messages/<locale>.ts` - interface text (`en.ts` defines the shape). To add a language, also register it in `i18n/config.ts`, `i18n/server.ts` and `i18n/content/index.ts`. `i18n/i18n.test.ts` checks completeness
+- `components/store/` - storefront UI. Use `StoreLink` (adds the language prefix), `useI18n()` and `useCatalog()` in client components and `getI18n(params)` in pages
+- `lib/store/data.ts` - reads published content from the database, cached under the `cms` tag, which every save in the dashboard expires. After changing the database directly, delete `.next` and restart
+- `lib/store/{products,catalog,content}.ts` and `i18n/content/` - only the starting content for `bun run cms:seed`; edit live content in the dashboard
+- `lib/store/brand.ts` and `components/store/logo.tsx` - shop name, contact details and logo
+- `public/store/` - images, videos and video posters. A new video needs a poster with the same name
+- Not connected yet: checkout (`cart-drawer.tsx`) and the newsletter/contact forms (`lib/store/submit-form.ts`)
+
+### CMS and dashboard
+
+- `packages/db/src/schema/cms.ts` - content types (their fields are JSON), entries (values are JSON) and media; queries in `packages/db/src/cms.ts`
+- `packages/api/src/cms/fields.ts` - the 15 field types and their validation. A new field type also needs an input in `components/dashboard/field-input.tsx` and an entry in `field-builder.tsx`
+- `packages/api/src/cms/system-types.ts` - the built-in types; their `locked` fields are read by the storefront
+- `packages/api/src/routers/cms.ts` - use `protectedProcedure` for editors and `adminProcedure` for fields, types and team
+- Roles: the first account is `admin`; after that sign-up is closed and admins add people on the Team page
+- All tables have row level security without policies, so only the server can read them. Enable it on new tables too
+- Hooks in stores must be named `use...`: the React Compiler memoizes other calls and breaks hook order
+
+### Local Supabase
+
+- Run in `packages/db`: `bunx supabase@latest start` / `stop` (needs Docker). Studio is http://127.0.0.1:55323, the database port is 55322
+- `apps/web/.env` needs `DATABASE_URL`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (uploads). For a new database run `db:migrate` in `packages/db`, then `bun run cms:seed` in `apps/web`
+
 ## Common Commands
 
 - `bun install` - Install dependencies

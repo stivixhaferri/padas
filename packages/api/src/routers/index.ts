@@ -2,6 +2,7 @@ import { createTask, deleteTask, listTasks, setTaskCompleted } from "@shop-app/d
 import { z } from "zod";
 
 import { protectedProcedure, publicProcedure, router } from "../index";
+import { cmsRouter } from "./cms";
 
 // <better-fullstack:recipe-imports sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855>
 
@@ -11,6 +12,7 @@ export const appRouter = router({
   // <better-fullstack:recipe-registrations sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855>
 
   // </better-fullstack:recipe-registrations>
+  cms: cmsRouter,
   healthCheck: publicProcedure.query(() => {
     return "OK";
   }),

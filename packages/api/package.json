@@ -19,12 +19,15 @@
     "@shop-app/env": "workspace:*",
     "@trpc/client": "catalog:",
     "@trpc/server": "catalog:",
+    "better-auth": "catalog:",
     "dotenv": "catalog:",
     "next": "catalog:",
+    "sanitize-html": "^2.19.0",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@shop-app/config": "workspace:*",
+    "@types/sanitize-html": "^2.16.2",
     "@vitest/coverage-v8": "catalog:",
     "@vitest/ui": "catalog:",
     "jsdom": "catalog:",

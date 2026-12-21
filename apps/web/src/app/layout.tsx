@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
+import "@fontsource-variable/inter";
 import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 import "../index.css";
-import Header from "@/components/header";
 import Providers from "@/components/providers";
 
 const geistSans = Geist({
@@ -16,9 +17,26 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const generalSans = localFont({
+  variable: "--font-general",
+  src: [
+    { path: "../fonts/GeneralSans-400.woff2", weight: "400" },
+    { path: "../fonts/GeneralSans-500.woff2", weight: "500" },
+    { path: "../fonts/GeneralSans-600.woff2", weight: "600" },
+  ],
+});
+
+const generalSansVariable = localFont({
+  variable: "--font-general-variable",
+  src: "../fonts/GeneralSansVariable.woff2",
+  weight: "200 700",
+});
+
 export const metadata: Metadata = {
-  title: "shop-app",
-  description: "shop-app",
+  metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "http://localhost:3001"),
+  title: { default: "Padas — Modern everyday apparel", template: "%s — Padas" },
+  description:
+    "Modern apparel designed for everyday wear, combining timeless style, premium quality, and versatile comfort.",
 };
 
 export default function RootLayout({
@@ -28,13 +46,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <Providers>
-          <div className="grid grid-rows-[auto_1fr] h-svh">
-            <Header />
-            {children}
-          </div>
-        </Providers>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} ${generalSans.variable} ${generalSansVariable.variable} antialiased`}
+      >
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

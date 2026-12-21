@@ -1,9 +1,9 @@
 export default function manifest() {
   return {
-    name: "shop-app",
-    short_name: "shop-app",
-    description: "my pwa app",
-    start_url: "/new",
+    name: "Padas",
+    short_name: "Padas",
+    description: "Modern apparel designed for everyday wear.",
+    start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#000000",
